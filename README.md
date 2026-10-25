@@ -65,6 +65,40 @@ It checks the download against `SHA256SUMS` the same way. On macOS it installs i
 the `install.sh` from the release tarball, described below, which asks for sudo to
 install the udev rule. On Windows it runs the PowerShell installer above.
 
+### Blocking Logitech Download Assistant on Windows
+
+Windows Update can install Logitech Download Assistant as a software component
+when a Logitech device is connected. quietmouse can block that component without
+blocking mouse or keyboard input drivers or other Windows driver updates:
+
+```powershell
+quietmouse download-assistant status
+```
+
+To set the block and remove an installed assistant, run this once in an
+**administrator PowerShell**:
+
+```powershell
+quietmouse download-assistant block
+```
+
+This adds `SWC\VID_046D&PID_0001` to Windows' device installation deny list,
+removes the assistant's dedicated software-component driver packages, runs its
+uninstaller, and clears the modern and legacy Download Assistant startup entries.
+It keeps Logitech HID and extension drivers. It does not disable Windows Update,
+install a service, or change quietmouse's normal per-user operation. The block
+remains when quietmouse is stopped or uninstalled. `status` needs no admin rights;
+`block` and `unblock` do. If cleanup fails, the block stays set and the command
+reports the failure so you can rerun it.
+
+To allow the component again, run `quietmouse download-assistant unblock` in an
+administrator terminal. This removes only that device ID from the deny list;
+it does not reinstall Logitech software. Organization policy may override these
+local settings. This targets the current assistant component ID; a future
+Logitech installer using another ID or the older DLL-based installer is outside
+this block. Clearing the legacy startup entry stops its current sign-in launch,
+but a legacy driver update could recreate that entry.
+
 ### Updating and removing
 
 quietmouse never goes online by itself, so it doesn't update itself either. To

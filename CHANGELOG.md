@@ -5,6 +5,16 @@ All notable changes are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release's notes on GitHub come
 from its section below.
 
+## [0.1.31] - 2026-10-25
+
+### Added
+
+- Windows: `quietmouse download-assistant status`, `block`, and `unblock`.
+  The one-time administrator block prevents Windows Update from installing
+  Logitech Download Assistant's software component, removes its installed
+  packages and app, and clears its startup entries while keeping mouse and
+  keyboard drivers. Normal quietmouse operation still needs no admin rights.
+
 ## [0.1.30] - 2026-10-04
 
 ### Changed

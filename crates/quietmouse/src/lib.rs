@@ -10,6 +10,8 @@ mod cli;
 mod config;
 mod connect;
 mod daemon;
+#[cfg(target_os = "windows")]
+mod download_assistant;
 mod gesture;
 mod hid;
 mod hotplug;
@@ -95,6 +97,12 @@ enum Command {
     Start,
     /// Stop the background agent or a running `quietmouse run`, handing buttons back first.
     Stop,
+    /// Block Logitech Download Assistant from Windows Update, or check/reverse the block.
+    #[cfg(target_os = "windows")]
+    DownloadAssistant {
+        #[arg(value_enum, default_value = "status")]
+        action: download_assistant::Action,
+    },
     /// Start the background agent now and whenever you log in (per user, no admin rights).
     Autostart {
         #[arg(value_enum)]
@@ -147,6 +155,8 @@ pub fn cli_main() -> ExitCode {
         Command::Run { config } => run(config, false),
         Command::Start => service::start(),
         Command::Stop => service::stop(),
+        #[cfg(target_os = "windows")]
+        Command::DownloadAssistant { action } => download_assistant::run(action),
         Command::Autostart { state } => service::autostart(matches!(state, Switch::On)),
         Command::Config { config, init, check } => cli::config(config, init, check),
     };

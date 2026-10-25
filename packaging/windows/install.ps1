@@ -134,5 +134,6 @@ param([switch]$Uninstall, [switch]$Update)
     }
     Register-Autostart
     Write-Host 'Quit Logi Options+ if it is running; it configures the same settings.'
+    Write-Host 'To block Logitech Download Assistant from Windows Update, run `quietmouse download-assistant block` once in an administrator terminal. `quietmouse download-assistant status` checks the block without admin rights.'
     Write-Host 'Open a new terminal to run quietmouse from anywhere.'
 } $Uninstall.IsPresent $Update.IsPresent
