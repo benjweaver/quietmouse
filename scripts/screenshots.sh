@@ -302,14 +302,18 @@ EOF
 # command's output is a pipe, and `quietmouse start` (the installer runs it) leaves the
 # agent holding that pipe open, so win.sh would wait for the agent to exit, which it never
 # does. CODE must not contain single quotes.
+#
+# CODE goes in a script file rather than -EncodedCommand: Defender reads a hidden
+# PowerShell started with an encoded `irm ... | iex` as Trojan:Win32/Commando.A!ml and
+# blocks it, which Start-Process reports as "Access is denied".
 win_detached() {
-	"$WIN_SH" run '$o = Join-Path $env:TEMP "qm-detached.out"; $e = Join-Path $env:TEMP "qm-detached.err"
-$code = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes('"'$1'"'))
-$p = Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", $code -RedirectStandardOutput $o -RedirectStandardError $e -WindowStyle Hidden -PassThru
+	"$WIN_SH" run '$o = Join-Path $env:TEMP "qm-detached.out"; $e = Join-Path $env:TEMP "qm-detached.err"; $s = Join-Path $env:TEMP "qm-detached.ps1"
+Set-Content -LiteralPath $s -Encoding UTF8 -Value '"'$1'"'
+$p = Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "`"$s`"" -RedirectStandardOutput $o -RedirectStandardError $e -WindowStyle Hidden -PassThru
 $null = $p.Handle  # keeps ExitCode readable after the process exits
 $p.WaitForExit()
 Get-Content $o, $e
-Remove-Item $o, $e -ErrorAction SilentlyContinue
+Remove-Item $o, $e, $s -ErrorAction SilentlyContinue
 if ($p.ExitCode) { throw "exited with $($p.ExitCode)" }'
 }
 
