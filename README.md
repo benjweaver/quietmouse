@@ -9,7 +9,7 @@ at all. It talks HID++ directly to the device, and nothing else.
 > quietmouse; they configure the same device settings and will fight over them.
 
 <p align="center">
-  <img src="docs/screenshots/quietmouse-cli.png" width="720" alt="quietmouse --version and --help in a Mac terminal: version 0.1.30 and its commands, list, info, dpi, events, pair, unpair, run, start, stop, autostart, and config.">
+  <img src="docs/screenshots/quietmouse-cli.png" width="720" alt="quietmouse --version and --help in a Mac terminal: version 0.1.31 and its commands, list, info, dpi, events, pair, unpair, run, start, stop, autostart, and config.">
 </p>
 <p align="center">
   <img src="docs/screenshots/quietmouse-windows-config.png" width="671" alt="Part of quietmouse's example config in Windows Terminal: an MX Master profile with DPI, SmartShift, scrolling, the thumb wheel, and gestures on the thumb button.">
